@@ -272,7 +272,7 @@ export function LettersClient() {
       <PageHeader
         eyebrow="Life Letters"
         title="人生回信"
-        description="把想倾诉的话，说给另一个自己听。"
+        description="把此刻的困惑写下来，让逐渐成形的另一个你回应你。"
       />
 
       <div className="grid gap-5 overflow-visible pt-1 xl:h-[769px] xl:grid-cols-[0.95fr_1.28fr_0.82fr] xl:items-stretch">
@@ -412,7 +412,7 @@ export function LettersClient() {
               “
             </span>
             <p className={moduleGoldTitleClass}>
-              来自平行宇宙的一封回信
+              来自 EchoMe 的一封回信
             </p>
           </div>
           {loading ? (
@@ -549,7 +549,7 @@ export function LettersClient() {
 
                   <div className="mt-5 min-h-0 flex-1 overflow-y-auto pr-2">
                     <p className={moduleGoldTitleClass}>
-                      来自平行宇宙的一封回信
+                      来自 EchoMe 的一封回信
                     </p>
                     <div className="mt-4 whitespace-pre-wrap text-[15px] leading-8 text-[#D9E0EA]">
                       {selectedHistoryLetter.letter}

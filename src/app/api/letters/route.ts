@@ -368,14 +368,14 @@ function normalizeSignals(value: unknown) {
 function formatLetter(letter: string) {
   const trimmed = letter.trim();
   const hasGreeting = /^亲爱的另一个我/.test(trimmed);
-  const hasSignature = /——|来自平行宇宙的一封回信/.test(trimmed);
+  const hasSignature = /——|来自平行宇宙的一封回信|来自 EchoMe 的一封回信/.test(trimmed);
   const body = hasGreeting
     ? trimmed
     : `亲爱的另一个我：\n\n${trimmed.startsWith("你好") ? trimmed : `你好，${trimmed}`}`;
 
   return [
     body,
-    hasSignature ? "" : "\n——来自平行宇宙的一封回信",
+    hasSignature ? "" : "\n——来自 EchoMe 的一封回信",
   ]
     .filter(Boolean)
     .join("\n")

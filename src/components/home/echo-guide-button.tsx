@@ -9,7 +9,7 @@ const guideItems = [
   {
     title: "回声人格",
     content:
-      "通过四个阶段的 GPT 专业问答，逐步蒸馏你的记忆、性格、行为模式、关系模式和表达方式，生成一个高保真的虚拟人格。",
+      "从一次次真实回答中理解你的记忆、性格、关系模式与表达方式，让另一个你逐渐成形。",
   },
   {
     title: "回声档案",
@@ -25,6 +25,11 @@ const guideItems = [
     title: "平行小世界",
     content:
       "每天查看平行宇宙里的 TA 正在经历什么、心情如何、人生走到哪里，也可以给 TA 留言，并在第二天收到回应。",
+  },
+  {
+    title: "人生分叉",
+    content:
+      "回到一个曾经认真犹豫过的选择，先还原当时的你，再让这个数字自我走向那条没有被选择的路。",
   },
 ];
 
@@ -53,12 +58,12 @@ export function EchoGuideButton() {
               >
                 <div className="home-guide-dialog__head">
                   <div>
-                    <p className="home-guide-dialog__eyebrow">Echo Guide</p>
-                    <h2>回声使用说明</h2>
+                    <p className="home-guide-dialog__eyebrow">EchoMe Guide</p>
+                    <h2>EchoMe 使用说明</h2>
                   </div>
                   <button
                     type="button"
-                    aria-label="关闭回声使用说明"
+                    aria-label="关闭 EchoMe 使用说明"
                     className="home-guide-dialog__close"
                     onClick={() => setOpen(false)}
                   >
@@ -67,7 +72,7 @@ export function EchoGuideButton() {
                 </div>
 
                 <p className="home-guide-dialog__intro">
-                  《平行宇宙的回声》是一个用 GPT 蒸馏、保存并唤醒“另一个自己”的人格系统。它会通过专业问答建立你的虚拟人格，让 AI 记住你的经历、性格、价值观、表达方式和潜意识模式，并把它变成可以对话、下载和持续生长的数字人格档案。
+                  EchoMe 是一个由你的记忆、人格与选择组成的数字自我。你不断留下表达、经历与选择，它便逐渐理解你，并在回声档案、人生回信、平行小世界与人生分叉中继续存在。
                 </p>
 
                 <div className="home-guide-dialog__list">
@@ -94,7 +99,7 @@ export function EchoGuideButton() {
         onClick={() => setOpen(true)}
       >
         <BookOpen className="size-4" />
-        回声使用说明
+        EchoMe 使用说明
       </button>
 
       {dialog}

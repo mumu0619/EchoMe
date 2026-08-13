@@ -43,7 +43,7 @@ function buildWordProfileDocument(
 ) {
   const sectionMap = new Map(sections.map((item) => [item.section, item]));
   const body = [
-    "<h1>平行宇宙的回声档案</h1>",
+    "<h1>EchoMe · 回声档案</h1>",
     `<p class="meta">导出时间：${escapeHtml(
       new Date().toLocaleString("zh-CN", { hour12: false }),
     )}</p>`,
@@ -69,7 +69,7 @@ function buildWordProfileDocument(
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>平行宇宙的回声档案</title>
+  <title>回声档案 | EchoMe</title>
   <style>
     body {
       font-family: "Microsoft YaHei", "SimSun", serif;

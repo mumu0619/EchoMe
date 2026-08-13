@@ -1276,7 +1276,7 @@ export function EchoRoomClient() {
       <PageHeader
         eyebrow="Echo Persona"
         title="回声人格"
-        description="既是心灵导师，也是知交好友，从一句最真实的答案开始，让另一个角落里的你慢慢成型。"
+        description="从一句最真实的答案开始，EchoMe 会逐渐理解你的人格、经历与表达方式。"
         descriptionClassName="whitespace-nowrap"
       />
 
@@ -1291,7 +1291,7 @@ export function EchoRoomClient() {
               <div>
                 <p className="font-medium text-[#F4EFE7]">回声人格生成室</p>
                 <p className="mt-1 text-sm text-[#AAB4C3]">
-                  每一个答案，都会慢慢长成平行宇宙的那个你。
+                  每一个答案，都在让另一个你逐渐成形。
                 </p>
                 <div className="mt-3 inline-flex h-8 items-center gap-2 rounded-full border border-[#FFF4D8]/22 bg-[linear-gradient(135deg,rgba(255,244,216,0.13),rgba(216,167,177,0.1))] px-3 text-xs font-medium text-[#FFF4D8] shadow-[0_0_24px_rgba(216,180,106,0.1)]">
                   <span className="size-1.5 rounded-full bg-[#D8B46A] shadow-[0_0_12px_rgba(216,180,106,0.65)]" />
@@ -1423,7 +1423,7 @@ export function EchoRoomClient() {
                   回声档案生成中
                 </h2>
                 <p className="mt-2 text-sm leading-7 text-[#AAB4C3]">
-                  平行宇宙的回声人格正在写入...
+                  EchoMe 正在把这些答案写入回声档案...
                 </p>
               </div>
             </div>
@@ -1489,7 +1489,7 @@ export function EchoRoomClient() {
 
               {echoNotes.length === 0 ? (
                 <p className="rounded-3xl border border-white/10 bg-white/[0.04] p-4 text-sm leading-7 text-[#AAB4C3]">
-                  这个平行宇宙还很安静。等你完成第一个阶段，它会给你第一个回声。
+                  EchoMe 还在等待认识你。完成第一个阶段后，这里会留下第一段人格回声。
                 </p>
               ) : null}
 

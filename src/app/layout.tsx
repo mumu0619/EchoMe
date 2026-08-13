@@ -14,9 +14,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "平行宇宙的回声 | Echoverse OS",
+  applicationName: "EchoMe",
+  title: {
+    default: "EchoMe — 让另一个你，逐渐成形",
+    template: "%s | EchoMe",
+  },
   description:
-    "不是复制另一个你，而是让那些没被现实听见的你，终于有回声。",
+    "EchoMe 通过你的记忆、人格、经历与选择，逐渐形成一个属于你的数字自我。",
 };
 
 export default function RootLayout({

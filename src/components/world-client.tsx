@@ -558,7 +558,7 @@ export function WorldClient() {
       <PageHeader
         eyebrow="Parallel World Lite"
         title="平行小世界"
-        description="我在平行宇宙里好好生活"
+        description="让由你的记忆与人格形成的 TA，在另一个世界继续生活。"
         className="shrink-0"
       />
 

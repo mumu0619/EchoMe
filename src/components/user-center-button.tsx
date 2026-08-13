@@ -992,12 +992,12 @@ export function UserCenterButton({ variant = "button" }: UserCenterButtonProps) 
                         id="user-auth-title"
                         className="text-lg font-semibold text-[#FFF4D8]"
                       >
-                        {authMode === "register" ? "创建你的账号" : "登录用户中心"}
+                        {authMode === "register" ? "创建 EchoMe 账号" : "登录 EchoMe"}
                       </h2>
                       <p className="mt-1 text-xs leading-5 text-[#AAB4C3]">
                         {authMode === "register"
-                          ? "设置昵称和密码，系统会自动生成你的永久账号 ID。"
-                          : "用已注册的昵称和密码回到你的记录。"}
+                          ? "设置昵称和密码，让你的表达、记忆与选择持续沉淀。"
+                          : "用已注册的昵称和密码回到你的数字自我。"}
                       </p>
                     </div>
                   </div>

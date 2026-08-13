@@ -8,7 +8,7 @@ This version has breaking changes. APIs, conventions, and file structure may all
 
 ## Project Name
 
-平行宇宙的回声 / Echoverse
+EchoMe
 
 ## Product Feeling
 

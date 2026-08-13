@@ -25,7 +25,7 @@ type ProfileDocument = {
 };
 
 const pendingProfileMessage =
-  "当回声人格构建完成，你的虚拟人格会被安放于此...";
+  "你留下的表达、记忆与人格线索，会逐渐在这里形成一份属于你的回声档案...";
 
 export function ProfileClient() {
   const [documents, setDocuments] = useState<ProfileDocument[]>([]);
@@ -245,7 +245,7 @@ export function ProfileClient() {
       <PageHeader
         eyebrow="Echo Profile"
         title="回声档案"
-        description="把潜意识里最真实的自己安放在这里，也可以导出用作其他。"
+        description="让 EchoMe 对你的理解沉淀成可查看、可导出的数字记忆档案。"
         className="shrink-0"
       >
         {hasDocuments ? (

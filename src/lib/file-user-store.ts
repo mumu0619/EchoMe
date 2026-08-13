@@ -11,6 +11,10 @@ import {
   writeFile,
 } from "fs/promises";
 import type { UserGender } from "@/lib/user-demographics";
+import type {
+  LifeBranch,
+  LifeBranchesStore,
+} from "@/lib/life-branch-types";
 
 export const echoverseDataRoot = path.join(process.cwd(), ".echoverse-data");
 
@@ -165,7 +169,7 @@ const defaultWorldState = {
   energy: 46,
   clarity: 38,
   diary:
-    "这个平行宇宙还很安静。等你说出第一段记忆，它会长出第一处风景。",
+    "EchoMe 还在等待认识你。等你说出第一段记忆，它会长出第一处风景。",
 };
 
 function normalizeUsername(value: unknown) {
@@ -358,6 +362,9 @@ export async function ensureUserDataFiles(user: FileUserIndexItem) {
   await writeJsonFileIfMissing(userFile(user.id, "letters.json"), {
     letters: [],
   } satisfies FileLettersStore);
+  await writeJsonFileIfMissing(userFile(user.id, "life-branches.json"), {
+    branches: [],
+  } satisfies LifeBranchesStore);
   await writeJsonFileIfMissing(userFile(user.id, "world.json"), {
     ...defaultWorldState,
   } satisfies FileWorldStore);
@@ -939,6 +946,120 @@ export async function createFileLifeLetter(
       },
       result: letter,
     }),
+  );
+}
+
+export async function readLifeBranchesStore(userId: string) {
+  const user = await findFileUserById(userId);
+
+  if (!user) {
+    return null;
+  }
+
+  const store = await safeReadJson<LifeBranchesStore>(
+    userFile(userId, "life-branches.json"),
+    { branches: [] },
+  );
+
+  return {
+    branches: Array.isArray(store.branches) ? store.branches : [],
+  } satisfies LifeBranchesStore;
+}
+
+export async function listFileLifeBranches(userId: string) {
+  const store = await readLifeBranchesStore(userId);
+
+  return [...(store?.branches ?? [])].sort(
+    (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
+  );
+}
+
+export async function getFileLifeBranch(userId: string, branchId: string) {
+  const store = await readLifeBranchesStore(userId);
+
+  return store?.branches.find((branch) => branch.id === branchId) ?? null;
+}
+
+export async function createFileLifeBranch(
+  userId: string,
+  input: Pick<
+    LifeBranch,
+    | "branchDate"
+    | "ageAtBranch"
+    | "decision"
+    | "options"
+    | "realChoiceId"
+    | "parallelChoiceId"
+  >,
+) {
+  if (!(await findFileUserById(userId))) {
+    return null;
+  }
+
+  const now = new Date().toISOString();
+  const branch: LifeBranch = {
+    id: `branch_${randomUUID().replace(/-/g, "").slice(0, 16)}`,
+    userId,
+    ...input,
+    questions: [],
+    status: "draft",
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  return updateJsonFile<LifeBranchesStore, LifeBranch>(
+    userFile(userId, "life-branches.json"),
+    { branches: [] },
+    (store) => ({
+      next: {
+        branches: [
+          branch,
+          ...(Array.isArray(store.branches) ? store.branches : []),
+        ],
+      },
+      result: branch,
+    }),
+  );
+}
+
+export async function updateFileLifeBranch(
+  userId: string,
+  branchId: string,
+  patch: Partial<Omit<LifeBranch, "createdAt" | "id" | "userId">>,
+) {
+  if (!(await findFileUserById(userId))) {
+    return null;
+  }
+
+  return updateJsonFile<LifeBranchesStore, LifeBranch | null>(
+    userFile(userId, "life-branches.json"),
+    { branches: [] },
+    (store) => {
+      const branches = Array.isArray(store.branches) ? store.branches : [];
+      const current = branches.find((branch) => branch.id === branchId);
+
+      if (!current) {
+        return { next: { branches }, result: null };
+      }
+
+      const nextBranch: LifeBranch = {
+        ...current,
+        ...patch,
+        id: current.id,
+        userId: current.userId,
+        createdAt: current.createdAt,
+        updatedAt: new Date().toISOString(),
+      };
+
+      return {
+        next: {
+          branches: branches.map((branch) =>
+            branch.id === branchId ? nextBranch : branch,
+          ),
+        },
+        result: nextBranch,
+      };
+    },
   );
 }
 

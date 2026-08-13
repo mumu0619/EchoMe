@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { FileText, Globe2, Mail, MessageCircle } from "lucide-react";
+import { FileText, GitFork, Globe2, Mail, MessageCircle } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AuthInteractionGuard } from "@/components/auth-interaction-guard";
@@ -37,6 +37,12 @@ const navigation: Array<{
     label: "人生回信",
     description: "给现实的一封信",
     icon: Mail,
+  },
+  {
+    href: "/life-branch",
+    label: "人生分叉",
+    description: "重走那个选择",
+    icon: GitFork,
   },
   {
     href: "/world",
@@ -113,11 +119,13 @@ function BottomModuleNav({ pathname }: { pathname: string }) {
   return (
     <nav
       className="fixed bottom-5 left-1/2 z-50 w-[min(1120px,calc(100vw-2rem))] -translate-x-1/2"
-      aria-label="Echoverse modules"
+      aria-label="EchoMe 功能导航"
     >
-      <div className="grid grid-cols-4 gap-2 rounded-[2rem] border border-white/12 bg-[#070A14]/72 p-2 shadow-[0_24px_90px_rgba(0,0,0,0.36),0_0_80px_rgba(216,180,106,0.12)] backdrop-blur-2xl">
+      <div className="grid grid-cols-5 gap-1 rounded-[2rem] border border-white/12 bg-[#070A14]/72 p-2 shadow-[0_24px_90px_rgba(0,0,0,0.36),0_0_80px_rgba(216,180,106,0.12)] backdrop-blur-2xl sm:gap-2">
         {navigation.map((item) => {
-          const active = pathname === item.href;
+          const active =
+            pathname === item.href ||
+            (item.href === "/life-branch" && pathname.startsWith("/life-branch/"));
           const Icon = item.icon;
 
           return (
@@ -126,7 +134,7 @@ function BottomModuleNav({ pathname }: { pathname: string }) {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "group flex min-h-20 items-center gap-3 rounded-[1.45rem] border px-4 py-3 transition duration-300",
+                "group flex min-h-16 flex-col items-center justify-center gap-1 rounded-[1.45rem] border px-1 py-2 transition duration-300 sm:min-h-20 sm:flex-row sm:justify-start sm:gap-3 sm:px-3 sm:py-3 lg:px-4",
                 active
                   ? "border-[#D8B46A]/42 bg-[linear-gradient(135deg,rgba(216,180,106,0.18),rgba(216,167,177,0.1))] text-[#FFF4D8] shadow-[inset_0_0_28px_rgba(255,244,216,0.04),0_14px_34px_rgba(0,0,0,0.22)]"
                   : "border-transparent bg-white/[0.035] text-[#AAB4C3] hover:border-white/14 hover:bg-white/[0.07] hover:text-[#F4EFE7]",
@@ -134,7 +142,7 @@ function BottomModuleNav({ pathname }: { pathname: string }) {
             >
               <span
                 className={cn(
-                  "grid size-11 shrink-0 place-items-center rounded-2xl border transition duration-300",
+                  "grid size-9 shrink-0 place-items-center rounded-2xl border transition duration-300 sm:size-11",
                   active
                     ? "border-[#D8B46A]/42 bg-[#D8B46A]/16 text-[#D8B46A]"
                     : "border-white/10 bg-white/[0.045] text-[#AAB4C3] group-hover:text-[#F4EFE7]",
@@ -142,11 +150,11 @@ function BottomModuleNav({ pathname }: { pathname: string }) {
               >
                 <Icon className="size-[18px]" />
               </span>
-              <span className="min-w-0 text-left">
-                <span className="block truncate text-sm font-semibold">
+              <span className="min-w-0 text-center sm:text-left">
+                <span className="block truncate text-[10px] font-semibold sm:text-xs lg:text-sm">
                   {item.label}
                 </span>
-                <span className="mt-1 block truncate text-xs text-[#6F7787]">
+                <span className="mt-1 hidden truncate text-xs text-[#6F7787] xl:block">
                   {item.description}
                 </span>
               </span>

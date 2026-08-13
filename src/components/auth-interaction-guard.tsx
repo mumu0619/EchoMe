@@ -17,6 +17,7 @@ const allowedNavigationHrefs = new Set([
   "/echo-room",
   "/profile",
   "/letters",
+  "/life-branch",
   "/world",
 ]);
 
@@ -29,7 +30,10 @@ function isAllowedNavigationLink(element: Element) {
 
   const href = link.getAttribute("href") ?? "";
 
-  return allowedNavigationHrefs.has(href);
+  return (
+    allowedNavigationHrefs.has(href) ||
+    href.startsWith("/life-branch/")
+  );
 }
 
 function isAllowedInteraction(element: Element) {
