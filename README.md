@@ -230,7 +230,6 @@ npm run build
 
 部分内部包名、历史路径和数据目录仍保留 `echoverse-os` / `.echoverse-data`，这是项目演进过程中的兼容命名，不影响运行。
 
-仓库源自 `srwolfhariz-prog/echoverse-os`，当前版本由 `mumu0619` 维护并继续开发。
 
 ## License
 
